@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit | Connect, Share, and Follow</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Glows for visual depth -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ================= AUTH CONTAINER ================= -->
+  <div id="auth-container" class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="brand-logo">
+          <i class="fa-solid fa-compass-drafting logo-icon"></i>
+          <span>Orbit</span>
+        </div>
+        <p id="auth-subtitle">Discover what's happening around the universe</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="login-username" placeholder="enter your username" required autocomplete="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary auth-submit-btn">
+          <span>Log In</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <p class="auth-switch">Don't have an account? <span id="switch-to-signup">Sign Up</span></p>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="auth-form">
+        <div class="form-group">
+          <label for="signup-username">Username</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="signup-username" placeholder="choose username" required autocomplete="username">
+          </div>
+          <small class="form-help">Only alphanumeric and underscores. 3-20 chars.</small>
+        </div>
+        <div class="form-group">
+          <label for="signup-display-name">Display Name</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-id-card"></i>
+            <input type="text" id="signup-display-name" placeholder="John Doe" autocomplete="name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="signup-password" placeholder="••••••••" required autocomplete="new-password">
+          </div>
+          <small class="form-help">Min. 6 characters.</small>
+        </div>
+        <button type="submit" class="btn-primary auth-submit-btn">
+          <span>Create Account</span>
+          <i class="fa-solid fa-circle-check"></i>
+        </button>
+        <p class="auth-switch">Already have an account? <span id="switch-to-login">Log In</span></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APP CONTAINER ================= -->
+  <div id="app-container" class="app-container hidden">
+    <!-- Left Sidebar (Navigation) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <i class="fa-solid fa-compass-drafting logo-icon"></i>
+          <span>Orbit</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-view="feed" id="nav-feed">
+          <i class="fa-solid fa-house"></i>
+          <span>Home Feed</span>
+        </a>
+        <a href="#" class="nav-item" data-view="explore" id="nav-explore">
+          <i class="fa-solid fa-hashtag"></i>
+          <span>Explore</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-create-btn">
+          <i class="fa-regular fa-square-plus"></i>
+          <span>Create Post</span>
+        </a>
+        <a href="#" class="nav-item" data-view="profile" id="nav-profile">
+          <i class="fa-regular fa-user"></i>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item logout-btn" id="nav-logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Log Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top header bar -->
+      <header class="app-header">
+        <h1 id="view-title">Home Feed</h1>
+      </header>
+
+      <!-- Dynamic Views Wrapper -->
+      <div class="view-wrapper">
+        <!-- Feed View (Includes Home and Explore feeds) -->
+        <section id="view-feed" class="view active">
+          <!-- Share box (embedded in feed for desktop convenience) -->
+          <div class="quick-post-card">
+            <img src="" alt="avatar" class="user-avatar user-current-avatar">
+            <div class="quick-post-body">
+              <textarea id="quick-post-content" placeholder="Share what's on your mind..."></textarea>
+              <div class="quick-post-footer">
+                <label for="quick-post-file" class="attach-btn">
+                  <i class="fa-regular fa-image"></i>
+                  <span>Add Photo</span>
+                </label>
+                <input type="file" id="quick-post-file" accept="image/*" class="hidden">
+                <button id="quick-post-submit" class="btn-primary">Post</button>
+              </div>
+              <div id="quick-post-preview" class="image-preview-container hidden">
+                <img src="" alt="preview" id="quick-post-preview-img">
+                <button id="quick-post-preview-remove" class="preview-remove-btn"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feed Filter / Subheading -->
+          <div class="feed-header-bar">
+            <span id="feed-status-text">Recent updates from orbit</span>
+            <button id="refresh-feed-btn" class="icon-btn"><i class="fa-solid fa-arrows-rotate"></i></button>
+          </div>
+
+          <!-- Posts Container -->
+          <div id="posts-container" class="posts-list">
+            <!-- Dynamically populated via JS -->
+            <div class="loading-state">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              <span>Loading posts...</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- User Profile View -->
+        <section id="view-profile" class="view">
+          <div class="profile-header-card">
+            <div class="profile-cover"></div>
+            <div class="profile-info-section">
+              <div class="profile-avatar-wrapper">
+                <img src="" alt="Avatar" id="profile-avatar" class="profile-page-avatar">
+              </div>
+              <div class="profile-meta">
+                <div class="profile-names-row">
+                  <div>
+                    <h2 id="profile-display-name">Display Name</h2>
+                    <span id="profile-username">@username</span>
+                  </div>
+                  <div class="profile-actions" id="profile-actions-container">
+                    <!-- Dynamic button: Edit Profile or Follow/Unfollow -->
+                  </div>
+                </div>
+                <p id="profile-bio" class="profile-bio-text">This is the profile bio. It can span multiple lines.</p>
+                
+                <div class="profile-stats">
+                  <div class="stat-item">
+                    <span class="stat-num" id="profile-posts-count">0</span>
+                    <span class="stat-label">Posts</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-num" id="profile-followers-count">0</span>
+                    <span class="stat-label">Followers</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-num" id="profile-following-count">0</span>
+                    <span class="stat-label">Following</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-posts-header">
+            <h3>Recent Posts</h3>
+          </div>
+
+          <!-- Profile Posts Container -->
+          <div id="profile-posts-container" class="posts-list">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Right Sidebar (Widgets) -->
+    <aside class="right-sidebar">
+      <!-- Mini Profile Widget -->
+      <div class="widget current-user-widget">
+        <div class="user-mini-card" id="my-mini-profile">
+          <img src="" alt="avatar" class="user-avatar user-current-avatar" id="widget-my-avatar">
+          <div class="user-details">
+            <h4 id="widget-my-display-name">Display Name</h4>
+            <span id="widget-my-username">@username</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Who to Follow Widget -->
+      <div class="widget follow-widget">
+        <h3>Who to follow</h3>
+        <div id="suggestions-container" class="suggestions-list">
+          <!-- Dynamically populated via JS -->
+          <div class="loading-state">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech stack signature -->
+      <div class="app-signature">
+        <p>Built with Express, SQLite, CSS Grid, and Vanilla JS</p>
+        <p>© 2026 Orbit App</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Create Post Modal -->
+  <div id="create-post-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Create a new post</h2>
+        <button class="modal-close-btn" id="modal-close-create"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="modal-post-form">
+        <div class="modal-body">
+          <textarea id="modal-post-content" placeholder="Broadcast your message to the stars..." required></textarea>
+          <div class="modal-upload-row">
+            <label for="modal-post-file" class="upload-area-label">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Upload Photo (Optional)</span>
+            </label>
+            <input type="file" id="modal-post-file" accept="image/*" class="hidden">
+          </div>
+          <div id="modal-post-preview" class="image-preview-container hidden">
+            <img src="" alt="preview" id="modal-post-preview-img">
+            <button type="button" id="modal-post-preview-remove" class="preview-remove-btn"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="modal-cancel-create">Cancel</button>
+          <button type="submit" class="btn-primary">Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="edit-profile-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Edit Profile</h2>
+        <button class="modal-close-btn" id="modal-close-edit"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="modal-profile-form">
+        <div class="modal-body">
+          <div class="avatar-edit-section">
+            <div class="avatar-edit-preview-wrapper">
+              <img src="" alt="Avatar" id="edit-avatar-preview" class="profile-page-avatar">
+              <label for="edit-profile-avatar-file" class="avatar-upload-overlay">
+                <i class="fa-solid fa-camera"></i>
+              </label>
+            </div>
+            <input type="file" id="edit-profile-avatar-file" accept="image/*" class="hidden">
+            <small>Click icon to change picture</small>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-display-name">Display Name</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-id-card"></i>
+              <input type="text" id="edit-display-name" placeholder="John Doe" required autocomplete="name">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-bio">Bio</label>
+            <textarea id="edit-bio" placeholder="Tell the universe about yourself..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="modal-cancel-edit">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Script tags -->
+  <script src="app.js"></script>
+</body>
+</html>
